@@ -1,8 +1,17 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+const click = (name) => fireEvent.click(screen.getByRole('button', { name }));
+
+test('adds items, changes quantity and updates the total', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  click('Add to cart Pen');
+  click('Increase Pen');
+  expect(screen.getByText('Total: ₩3,000')).toBeInTheDocument();
+  click('Decrease Pen');
+  click('Decrease Pen');
+  expect(screen.getByText('Your cart is empty.')).toBeInTheDocument();
+  click('Add to cart Mug');
+  click('Remove Mug');
+  expect(screen.getByText('Total: ₩0')).toBeInTheDocument();
 });
