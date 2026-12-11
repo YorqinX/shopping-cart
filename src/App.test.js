@@ -13,5 +13,6 @@ test('adds items, changes quantity and updates the total', () => {
   expect(screen.getByText('Your cart is empty.')).toBeInTheDocument();
   click('Add to cart Mug');
   click('Remove Mug');
-  expect(screen.getByText('Total: ₩0')).toBeInTheDocument();
+  // The homework cart is first; the challenge cart (hidden) shows a total too.
+  expect(screen.getAllByText('Total: ₩0')[0]).toBeInTheDocument();
 });

@@ -14,3 +14,5 @@ button { padding: 6px 12px; border: 1px solid #1f4e8c; border-radius: 6px; backg
 .total { font-weight: 700; font-size: 1.2rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .cart { position: static; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button[aria-pressed='true'] { background: #1f4e8c; color: #fff; }
